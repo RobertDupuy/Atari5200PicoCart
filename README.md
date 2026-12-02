@@ -6,7 +6,7 @@ UF2 firmware downloads for the Retro Powerhouse Atari 5200 PicoCart.
 
 ## Download
 
-[**Download the latest UF2**](https://github.com/RobertDupuy/Atari5200PicoCart/releases/latest/download/RetroPowerhouse-A5200-R5.2-3-Games-and-PDF-Blank-RP2040.uf2) · [Releases](https://github.com/RobertDupuy/Atari5200PicoCart/releases)
+[**Download the latest UF2**](https://github.com/RobertDupuy/Atari5200PicoCart/raw/refs/heads/main/RetroPowerhouse-A5200-R5.3-3-Games-and-PDF-Blank-RP2040.uf2) · [Releases](https://github.com/RobertDupuy/Atari5200PicoCart/releases)
 
 ## Optional ROM-to-CAR helper
 
@@ -18,7 +18,7 @@ Convert raw `.bin`, `.rom` or `.a52` files into `.CAR` files on your computer:
 
 Choose the ROM, select its cartridge layout, and save a new CAR file. The original is unchanged. Some sizes have more than one layout; adding a header does not add unsupported mapper functionality to the cartridge firmware. First-launch security instructions are included in the downloads.
 
-The **UF2 firmware remains the main/latest release**. The helper is a separate optional download.
+The CAR Helper is a separate optional download.
 
 ## Optional factory reinstall
 
@@ -30,14 +30,18 @@ The **UF2 firmware remains the main/latest release**. The helper is a separate o
 2. Open the cartridge case to reach **BOOTSEL on the internal RP2040 board**. This is not the cartridge reset button.
 3. Hold BOOTSEL while connecting USB to the computer, then release it when **RPI-RP2** appears.
 4. Copy [**01-ERASE-ALL-16MiB-Verified.uf2**](https://github.com/RobertDupuy/Atari5200PicoCart/releases/download/v5.2/01-ERASE-ALL-16MiB-Verified.uf2) onto RPI-RP2. Allow erasing to finish before proceeding.
-5. With the cartridge back in BOOTSEL mode and RPI-RP2 available, copy the [**R5.2 factory firmware UF2**](https://github.com/RobertDupuy/Atari5200PicoCart/releases/download/v5.2/RetroPowerhouse-A5200-R5.2-3-Games-and-PDF-Blank-RP2040.uf2) onto it. **Use the two UF2 files separately, in this order—not together.**
+5. With the cartridge back in BOOTSEL mode and RPI-RP2 available, copy the [**R5.3 factory firmware UF2**](https://github.com/RobertDupuy/Atari5200PicoCart/raw/refs/heads/main/RetroPowerhouse-A5200-R5.3-3-Games-and-PDF-Blank-RP2040.uf2) onto it. **Use the two UF2 files separately, in this order—not together.**
 6. After installation finishes and A5200CART returns, copy your backed-up games and folders onto it. Safely eject, disconnect USB, and reassemble the case.
 
 The erase file is for the PicoCart's **16 MB flash module**. The factory installer restores the firmware and supplied files after the erase; it is not an in-place update that preserves files.
 
 Erase UF2 SHA-256: `596fbbd2cb17fa2eacd91810a983d67745cb5ecf3224d4c9482ec82d3de935d2`
 
-## R5.2 factory contents
+## R5.3 startup display
+
+R5.3 displays **Scanning** while preparing the game list, then opens the menu automatically. Scan time itself is unchanged. Only the Atari menu image changed; USB shared-drive, storage, mapper and database firmware bytes remain identical to R5.2.
+
+## R5.3 factory contents
 
 The UF2 installs:
 
@@ -58,12 +62,12 @@ This repository distributes compiled UF2 firmware, documentation, and the CAR He
 
 ## Verification
 
-The release passed software checks for database recognition, the 16 KB prompt, cartridge mapping, and UF2 contents. These checks are not a physical-console gameplay test.
+The build passed a simulated eight-second startup wait with a nearly full 430-game volume, menu and 16 KB prompt checks, linked cartridge mapping checks, UF2 decoding, and storage write/remount and power-cut tests. AltirraSDL displayed Scanning within approximately one second of emulator boot. The three games and PDF are byte-for-byte unchanged. No physical cartridge or Mac USB mount test was performed.
 
 SHA-256:
 
 ```text
-31c8f9df29327b1852ac17f482687d6cd443aa74e9e51d761e6d21c849664b7b
+d70e2b484e84735d46e353e9f90786edae14305a55984bc0dd336475e43c5039
 ```
 
 ## Copyright and notices
